@@ -277,12 +277,11 @@ fn view(m: Model) {
       |> bool.or(lyricset.lang == "xxx")
       |> bool.or(lyricset.lang == "und")
     })
-    |> result.replace_error(case lyricsets {
+    |> result.unwrap(case lyricsets {
       [first, ..] -> first
       _ ->
         api_models.LyricSet(synced: False, lang: "und", offset: 0.0, lines: [])
     })
-    |> result.unwrap_both
 
   html.div(
     [

@@ -27,9 +27,11 @@ pub fn page(m: model.Model, id: String) {
         model.Mobile -> attribute.class("flex-col overflow-y-auto")
       },
     ],
-    case m.layout, desktop_page(m, id) |> result.unwrap_both {
-      model.Desktop, elems -> elems
-      model.Mobile, elems -> elems |> list.reverse
+    case m.layout, desktop_page(m, id) {
+      model.Desktop, Ok(elems) -> elems
+      model.Desktop, Error(elems) -> elems
+      model.Mobile, Ok(elems) -> elems |> list.reverse
+      model.Mobile, Error(elems) -> elems |> list.reverse
     },
   )
 }

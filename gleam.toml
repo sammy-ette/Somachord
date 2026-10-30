@@ -16,10 +16,10 @@ target = "javascript"
 [dependencies]
 gleam_stdlib = ">= 0.44.0 and < 2.0.0"
 lustre = ">= 5.2.1 and < 6.0.0"
-lustre_dev_tools = ">= 1.9.0 and < 2.0.0"
+lustre_dev_tools = ">= 2.3.6 and < 3.0.0"
 plinth = ">= 0.7.2 and < 1.0.0"
-modem = {git = "https://github.com/sammy-ette/modem.git", ref = "main"}
-varasto = ">= 3.0.2 and < 4.0.0"
+modem = { git = "https://github.com/sammy-ette/modem.git", ref = "main" }
+varasto = ">= 4.0.0 and < 5.0.0"
 gleam_json = ">= 3.0.2 and < 4.0.0"
 gleam_http = ">= 4.1.1 and < 5.0.0"
 rsvp = ">= 1.1.3 and < 2.0.0"
@@ -28,3 +28,50 @@ gleam_javascript = ">= 1.0.0 and < 2.0.0"
 
 [dev-dependencies]
 gleeunit = ">= 1.0.0 and < 2.0.0"
+
+[tools.lustre.html]
+lang = "en"
+title = "Somachord"
+
+links = [
+	{ rel = "manifest", href = "/manifest.json" },
+	{ rel = "preconnect", href = "https://fonts.googleapis.com" },
+	{ rel = "preconnect", href = "https://fonts.gstatic.com", crossorigin = true },
+	{ rel = "preload", as = "style", href = "/somachord.css" },
+]
+
+stylesheets = [
+	{ href = "https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&family=Poppins:wght@100;200;300;400;500;600;700;800&display=swap" },
+	{ href = "https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" },
+	{ href = "https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" },
+	{ content = """
+      .wavy-circle {
+        --s: 300px; /* adjust to control the size */
+
+        width: var(--s);
+        aspect-ratio: 1;
+        --g:/calc(var(--s)*0.195) calc(var(--s)*0.195) radial-gradient(50% 50%,#000 99%,#0000 101%) no-repeat;
+        mask: calc(50% + var(--s)*0.378) calc(50% + var(--s)*0) var(--g),calc(50% + var(--s)*0.327) calc(50% + var(--s)*0.189) var(--g),calc(50% + var(--s)*0.189) calc(50% + var(--s)*0.327) var(--g),calc(50% + var(--s)*0) calc(50% + var(--s)*0.378) var(--g),calc(50% + var(--s)*-0.189) calc(50% + var(--s)*0.327) var(--g),calc(50% + var(--s)*-0.327) calc(50% + var(--s)*0.189) var(--g),calc(50% + var(--s)*-0.378) calc(50% + var(--s)*0) var(--g),calc(50% + var(--s)*-0.327) calc(50% + var(--s)*-0.189) var(--g),calc(50% + var(--s)*-0.189) calc(50% + var(--s)*-0.327) var(--g),calc(50% + var(--s)*0) calc(50% + var(--s)*-0.378) var(--g),calc(50% + var(--s)*0.189) calc(50% + var(--s)*-0.327) var(--g),calc(50% + var(--s)*0.327) calc(50% + var(--s)*-0.189) var(--g),radial-gradient(calc(var(--s)*0.452),#000 99%,#0000 101%) subtract,calc(50% + var(--s)*0.516) calc(50% + var(--s)*0.138) var(--g),calc(50% + var(--s)*0.378) calc(50% + var(--s)*0.378) var(--g),calc(50% + var(--s)*0.138) calc(50% + var(--s)*0.516) var(--g),calc(50% + var(--s)*-0.138) calc(50% + var(--s)*0.516) var(--g),calc(50% + var(--s)*-0.378) calc(50% + var(--s)*0.378) var(--g),calc(50% + var(--s)*-0.516) calc(50% + var(--s)*0.138) var(--g),calc(50% + var(--s)*-0.516) calc(50% + var(--s)*-0.138) var(--g),calc(50% + var(--s)*-0.378) calc(50% + var(--s)*-0.378) var(--g),calc(50% + var(--s)*-0.138) calc(50% + var(--s)*-0.516) var(--g),calc(50% + var(--s)*0.138) calc(50% + var(--s)*-0.516) var(--g),calc(50% + var(--s)*0.378) calc(50% + var(--s)*-0.378) var(--g),calc(50% + var(--s)*0.516) calc(50% + var(--s)*-0.138) var(--g);
+      }
+  """ },
+]
+
+scripts = [
+	{ type = "module", content = """
+    import {Workbox} from 'https://storage.googleapis.com/workbox-cdn/releases/6.4.1/workbox-window.prod.mjs';
+
+    if ('serviceWorker' in navigator) {
+      const wb = new Workbox('/sw.js');
+
+      wb.register();
+    }
+  """ },
+]
+
+body = """
+<div id="app" class="bg-zinc-950 text-white w-screen h-screen flex">
+    <div class="w-full h-full flex">
+      <div class="flex-1 flex flex-col items-center justify-center gap-4"><div class="text-center font-[Poppins,sans-serif] font-extrabold text-3xl"><h1>ƪ(˘⌣˘)ʃ</h1><h1>Loading....</h1></div></div>
+    </div>
+</div>
+"""

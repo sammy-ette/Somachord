@@ -2,11 +2,10 @@ appId: party.sammyette.somachord
 productName: Somachord
 files:
   - 'priv/static/*'
+  - 'assets/**/*'
   - 'package.json'
   - '*.js'
   - 'index.html'
-extraResources:
-  - 'assets/**/*'
 directories:
   buildResources: 'assets/icons'
 mac:

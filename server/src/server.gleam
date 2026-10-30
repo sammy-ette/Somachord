@@ -25,6 +25,7 @@ pub fn handle_request(req: wisp.Request) -> wisp.Response {
   use <- wisp.rescue_crashes
   use req <- wisp.handle_head(req)
   use <- wisp.serve_static(req, under: "/static", from: "../priv/static")
+  use <- wisp.serve_static(req, under: "/", from: "../assets")
   use <- wisp.serve_static(req, under: "/", from: "../priv/static/sw")
 
   let body =
@@ -38,7 +39,7 @@ pub fn handle_request(req: wisp.Request) -> wisp.Response {
             attribute.name("viewport"),
           ]),
           html.link([
-            attribute.href("/static/manifest.json"),
+            attribute.href("/manifest.json"),
             attribute.rel("manifest"),
           ]),
           html.link([

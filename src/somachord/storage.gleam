@@ -1,6 +1,5 @@
 import gleam/dynamic/decode
 import gleam/json
-import plinth/javascript/storage
 import somachord/models/auth
 import varasto
 
@@ -18,6 +17,6 @@ fn storage_writer(storage: Storage) -> json.Json {
 }
 
 pub fn create() {
-  let assert Ok(localstorage) = storage.local()
+  let assert Ok(localstorage) = varasto.local()
   varasto.new(localstorage, storage_reader(), storage_writer)
 }

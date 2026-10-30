@@ -6,3 +6,7 @@ node_modules/
 dist/
 somachord*.mjs
 somachord*.css
+
+#Added automatically by Lustre Dev Tools
+/.lustre
+/dist

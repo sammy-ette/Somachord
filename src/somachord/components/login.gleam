@@ -14,6 +14,7 @@ import lustre/effect
 import lustre/element
 import lustre/element/html
 import lustre/event
+import plinth/browser/location
 import somachord/api/api
 import somachord/models/auth
 import varasto
@@ -80,7 +81,7 @@ fn update(m: Model, message: Msg) {
       #(m, {
         let assert Ok(home) =
           uri.parse(case electron.am_i_electron() {
-            True -> window.location()
+            True -> location.href(window.location(window.self()))
             False -> "/"
           })
         modem.load(home)
@@ -148,7 +149,7 @@ pub fn view(m: Model) {
   html.div(
     [
       attribute.class(
-        "bg-linear-to-t from-zinc-950 to-zinc-900 font-[Poppins,sans-serif] flex h-screen mx-auto p-4 overflow-hidden",
+        "text-white bg-linear-to-t from-zinc-950 to-zinc-900 font-[Poppins,sans-serif] flex h-screen mx-auto p-4 overflow-hidden",
       ),
     ],
     [

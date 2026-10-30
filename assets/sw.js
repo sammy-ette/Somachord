@@ -20,5 +20,11 @@ workbox.routing.registerRoute(({url}) => url.pathname.includes('search3.view')
   || url.pathname.includes('createPlaylist.view')
   || url.pathname.includes('savePlayQueue.view'), new workbox.strategies.NetworkOnly())
 
-workbox.routing.registerRoute(({url}) => url.pathname.includes('getCoverArt.view'), new workbox.strategies.CacheFirst())
+workbox.routing.registerRoute(({ url }) => url.pathname.includes('getCoverArt.view'), new workbox.strategies.CacheFirst({
+	plugins: [
+		new workbox.expiration.ExpirationPlugin({
+      maxAgeSeconds: 30 * 24 * 60 * 60,
+    })
+	]
+}))
 workbox.routing.registerRoute(({url}) => url.pathname.includes('stream.view'), new workbox.strategies.CacheFirst({plugins: [new workbox.rangeRequests.RangeRequestsPlugin()]}))

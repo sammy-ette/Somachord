@@ -156,7 +156,7 @@ fn view(m: Model) {
 }
 
 fn view_real(m: Model) {
-  {
+  let page = {
     use auth_details <- result.try(
       m.auth_details |> option.to_result(element.none()),
     )
@@ -263,7 +263,11 @@ fn view_real(m: Model) {
     ])
     |> Ok
   }
-  |> result.unwrap_both
+
+  case page {
+    Ok(elements) -> elements
+    Error(elements) -> elements
+  }
 }
 
 fn tab_element(m: Model, tab: DetailTab) {

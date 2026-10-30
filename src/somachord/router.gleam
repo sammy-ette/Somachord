@@ -2,6 +2,7 @@ import electron
 import gleam/option
 import gleam/string
 import gleam/uri
+import plinth/browser/location
 import somachord/storage
 import varasto
 
@@ -96,6 +97,7 @@ pub fn direct(root: uri.Uri, rel: String) -> String {
 }
 
 pub fn get_route() -> uri.Uri {
-  let assert Ok(route) = uri.parse(window.location())
+  let current_location = window.location(window.self())
+  let assert Ok(route) = uri.parse(location.href(current_location))
   route
 }
