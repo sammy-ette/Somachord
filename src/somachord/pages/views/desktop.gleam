@@ -15,6 +15,7 @@ import somachord/elements/button
 
 import somachord/components/fullscreen_player
 import somachord/components/playlist_menu
+import somachord/components/popover
 import somachord/elements
 import somachord/model
 import somachord/msg
@@ -427,18 +428,19 @@ fn playing_bar(m: model.Model) {
           event.on_click(msg.ToggleFullscreenPlayer),
         ]),
         html.div([attribute.class("inline-flex relative")], [
-          html.label([attribute.class("peer")], [
-            html.input([
-              attribute.type_("checkbox"),
-              attribute.id("queue-toggle"),
-              attribute.class("hidden"),
+          html.button(
+            popover.trigger("queue", [
+              attribute.class("cursor-pointer"),
+              attribute.title("Queue"),
             ]),
-            html.i([attribute.class("text-3xl ph ph-queue")], []),
-          ]),
-          html.div(
+            [html.i([attribute.class("text-3xl ph ph-queue")], [])],
+          ),
+          popover.view(
+            "queue",
+            "block-start",
             [
               attribute.class(
-                "not-peer-has-checked:hidden absolute flex flex-col gap-2 rounded-lg bg-zinc-900 w-96 h-80 -top-83 -left-69 p-4",
+                "flex flex-col gap-2 rounded-lg bg-zinc-900 w-96 h-80 p-4 shadow-lg",
               ),
             ],
             [
@@ -447,9 +449,8 @@ fn playing_bar(m: model.Model) {
               ]),
               html.div(
                 [
-                  attribute.class(
-                    "flex flex-col gap-2 pt-2 overflow-y-auto overflow-x-hidden [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-zinc-900 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-zinc-700",
-                  ),
+                  attribute.class("flex flex-col gap-2 pt-2 overflow-y-auto"),
+                  attribute.class(elements.scrollbar_class),
                 ],
                 list.map(queue.list(m.queue), fn(queue_entry) {
                   elements.song(
