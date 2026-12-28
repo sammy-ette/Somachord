@@ -4,7 +4,7 @@
 <head>
   <!-- blah blah -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <link rel="manifest" href="assets/manifest.json">
   
   <!-- font(s) -->
@@ -41,8 +41,8 @@
   </script>
   <title>Somachord</title>
 </head>
-<body id="app" class="w-screen h-screen flex">
-    <div id="app" class="w-full h-full flex">
+<body id="app" class="w-screen h-[100dvh] overflow-hidden flex">
+    <div id="app" class="w-full h-full min-h-0 overflow-hidden flex">
       <div class="flex-1 flex flex-col items-center justify-center gap-4"><div class="text-center font-[Poppins,sans-serif] font-extrabold text-3xl"><h1>ƪ(˘⌣˘)ʃ</h1><h1>Loading....</h1></div></div>
     </div>
     <script type="module" src="/priv/static/somachord.mjs" async></script>

@@ -50,11 +50,11 @@ pub fn element(attrs: List(attribute.Attribute(msg.Msg))) {
     "home-page",
     [
       case components.layout() {
-        model.Desktop -> attribute.class("border")
+        model.Desktop -> attribute.class("border border-[#131313]")
         model.Mobile -> attribute.none()
       },
       attribute.class(
-        "flex-1 p-4 rounded-md border-zinc-800 overflow-y-auto overflow-x-hidden [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-zinc-950 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-zinc-700",
+        "flex-1 min-h-0 px-4 py-2 rounded-[10px] bg-[#060606] overflow-y-auto overflow-x-hidden [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-zinc-950 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-zinc-700",
       ),
       ..attrs
     ],
@@ -158,27 +158,28 @@ fn view(m: Model) {
   html.div(
     [
       components.redirect_click(ComponentClick),
-      attribute.class("flex flex-col gap-4 overflow-y-auto"),
+      attribute.class("flex flex-col gap-6 overflow-y-auto"),
     ],
-    [
-      case components.layout() {
-        model.Desktop -> element.none()
-        model.Mobile -> components.mobile_space()
-      },
-      ..list.map(m.albumlists, fn(album_list) {
+    list.reverse(
+      list.map(m.albumlists, fn(album_list) {
         use <- bool.guard(album_list.albums |> list.is_empty, element.none())
-        html.div([], [
-          html.h1([attribute.class("sticky ml-2 text-2xl font-medium")], [
-            element.text(case album_list.type_ {
-              "newest" -> "New Additions"
-              "frequent" -> "Most Played"
-              typ -> string.capitalise(typ)
-            }),
-          ]),
+        html.div([attribute.class("flex flex-col gap-5")], [
+          html.h1(
+            [
+              attribute.class("sticky ml-2 text-lg font-semibold"),
+            ],
+            [
+              element.text(case album_list.type_ {
+                "newest" -> "New Additions"
+                "frequent" -> "Made For You"
+                typ -> string.capitalise(typ)
+              }),
+            ],
+          ),
           html.div(
             [
               attribute.class(
-                "flex overflow-auto [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-zinc-950 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-zinc-700",
+                "flex gap-3 overflow-auto px-3 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:h-0",
               ),
             ],
             list.map(album_list.albums, fn(album) {
@@ -188,8 +189,7 @@ fn view(m: Model) {
             }),
           ),
         ])
-      })
-    ]
-      |> list.reverse,
+      }),
+    ),
   )
 }

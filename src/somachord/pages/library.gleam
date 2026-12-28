@@ -59,7 +59,7 @@ pub fn element(attrs: List(attribute.Attribute(a))) {
     "library-page",
     [
       attribute.class(
-        "flex-1 rounded-md border border-zinc-800 overflow-x-hidden overflow-y-auto",
+        "flex-1 min-h-0 rounded-md border border-zinc-800 overflow-x-hidden overflow-y-auto",
       ),
       attribute.class(elements.scrollbar_class),
       ..attrs

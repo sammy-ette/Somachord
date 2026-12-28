@@ -35,7 +35,9 @@ pub fn handle_request(req: wisp.Request) -> wisp.Response {
         html.head([], [
           html.meta([attribute.charset("UTF-8")]),
           html.meta([
-            attribute.content("width=device-width,initial-scale=1"),
+            attribute.content(
+              "width=device-width,initial-scale=1,viewport-fit=cover",
+            ),
             attribute.name("viewport"),
           ]),
           html.link([
@@ -121,10 +123,16 @@ pub fn handle_request(req: wisp.Request) -> wisp.Response {
           }"),
         ]),
         html.body(
-          [attribute.class("w-screen h-screen flex"), attribute.id("app")],
+          [
+            attribute.class("w-screen h-[100dvh] overflow-hidden flex"),
+            attribute.id("app"),
+          ],
           [
             html.div(
-              [attribute.class("w-full h-full flex"), attribute.id("app")],
+              [
+                attribute.class("w-full h-full min-h-0 overflow-hidden flex"),
+                attribute.id("app"),
+              ],
               [
                 html.div(
                   [

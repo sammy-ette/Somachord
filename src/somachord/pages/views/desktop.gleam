@@ -26,41 +26,51 @@ pub fn view(m: model.Model, page) {
   html.div(
     [
       attribute.class(
-        "font-[Poppins,sans-serif] w-full flex flex-col px-3 py-4 gap-4 overflow-hidden",
+        "font-[Poppins,sans-serif] bg-[#060606] text-zinc-100 w-full h-full flex flex-col overflow-hidden py-2 px-4 gap-3",
       ),
     ],
     [
       top_bar(m),
-      html.div([attribute.class("flex gap-2 min-w-0 min-h-0 w-full h-full")], [
+      html.div([attribute.class("flex min-w-0 min-h-0 flex-1 gap-4")], [
         side_bar(m),
-        html.div(
-          [attribute.class("flex flex-col gap-2 min-w-0 min-h-0 w-full h-full")],
-          [
-            page,
-            html.div([attribute.class("relative")], [
-              case m.toast_display {
-                option.None -> element.none()
-                option.Some(toast) ->
-                  html.div(
-                    [
-                      attribute.class(
-                        "cursor-pointer absolute -top-20 bg-white text-black flex items-center gap-1 rounded-lg p-2 justify-self-center",
-                      ),
-                      event.on_click(msg.ClearToast),
-                    ],
-                    [
-                      html.i(
-                        [attribute.class("text-3xl ph-fill ph-" <> toast.icon)],
-                        [],
-                      ),
-                      element.text(toast.message),
-                    ],
-                  )
-              },
-              playing_bar(m),
-            ]),
-          ],
-        ),
+        html.div([attribute.class("flex flex-col min-w-0 min-h-0 flex-1")], [
+          html.div(
+            [
+              attribute.class(
+                "flex flex-col gap-4 min-w-0 min-h-0 flex-1 overflow-hidden",
+              ),
+            ],
+            [
+              page,
+              html.div([attribute.class("relative flex-none")], [
+                case m.toast_display {
+                  option.None -> element.none()
+                  option.Some(toast) ->
+                    html.div(
+                      [
+                        attribute.class(
+                          "cursor-pointer absolute -top-20 bg-white text-black flex items-center gap-1 rounded-lg p-2 justify-self-center",
+                        ),
+                        event.on_click(msg.ClearToast),
+                      ],
+                      [
+                        html.i(
+                          [
+                            attribute.class(
+                              "text-3xl ph-fill ph-" <> toast.icon,
+                            ),
+                          ],
+                          [],
+                        ),
+                        element.text(toast.message),
+                      ],
+                    )
+                },
+                playing_bar(m),
+              ]),
+            ],
+          ),
+        ]),
       ]),
       fullscreen_player.view(m),
     ],
@@ -68,145 +78,158 @@ pub fn view(m: model.Model, page) {
 }
 
 fn top_bar(m: model.Model) {
-  html.div([attribute.class("flex justify-between")], [
-    html.div([attribute.class("flex gap-4")], [
-      html.a([attribute.href("/library")], [
-        elements.nav_button(
-          html.i([attribute.class("text-3xl ph ph-cards-three")], []),
-          html.i([attribute.class("text-3xl ph-fill ph-cards-three")], []),
-          "Library",
-          m.route == router.Library,
-          [],
-        ),
-      ]),
-      html.a([attribute.href("/")], [
-        elements.nav_button(
-          html.i([attribute.class("text-3xl ph ph-house")], []),
-          html.i([attribute.class("text-3xl ph-fill ph-house")], []),
-          "Home",
-          m.route == router.Home,
-          [attribute.class("w-42")],
-        ),
-      ]),
-      // elements.button(
-      //   html.i([attribute.class("text-3xl ph ph-sparkle")], []),
-      //   "Discover",
-      //   [attribute.class("w-42")],
-      // ),
-      case m.route {
-        router.Search(query) ->
-          html.div(
-            [
-              attribute.class(
-                "bg-zinc-900 flex text-zinc-500 items-center px-4 py-2 rounded-lg font-normal gap-2",
-              ),
-            ],
-            [
-              html.i([attribute.class("text-3xl ph ph-magnifying-glass")], []),
-              html.input([
-                attribute.class("w-80 focus:outline-none outline-none ring-0"),
-                attribute.placeholder("Search"),
-                attribute.value(query),
-                attribute.autofocus(True),
-                event.on_input(msg.Search),
-              ]),
-            ],
-          )
-        _ ->
+  html.div(
+    [attribute.class("flex-none flex items-center justify-between gap-4")],
+    [
+      html.div([attribute.class("flex flex-1 min-w-0 items-center")], [
+        html.div([attribute.class("flex flex-1 min-w-0 items-center gap-4")], [
           elements.nav_button(
-            html.i([attribute.class("text-3xl ph ph-magnifying-glass")], []),
-            html.i(
-              [attribute.class("text-3xl ph-fill ph-magnifying-glass")],
-              [],
+            html.i([attribute.class("text-2xl ph ph-books")], []),
+            html.i([attribute.class("text-2xl ph-fill ph-books")], []),
+            "My Library",
+            m.route == router.Library,
+            [attribute.class("w-[213px]")],
+          ),
+          html.a([attribute.href("/")], [
+            elements.nav_button(
+              html.i([attribute.class("text-2xl ph ph-house")], []),
+              html.i([attribute.class("text-2xl ph-fill ph-house")], []),
+              "Home",
+              m.route == router.Home,
+              [attribute.class("w-44")],
             ),
-            "Search",
+          ]),
+          elements.nav_button(
+            html.i([attribute.class("text-2xl ph ph-sparkle")], []),
+            html.i([attribute.class("text-2xl ph-fill ph-sparkle")], []),
+            "Discover",
             False,
-            [event.on_click({ msg.Search("") })],
-          )
-      },
-    ]),
-    html.div(
-      [attribute.class("flex items-center justify-center text-zinc-400")],
-      [
-        html.a([attribute.href("/about")], [
-          button.button(button.About, button.Large, []),
-        ]),
-        case m.online {
-          True -> element.none()
-          False ->
-            html.div(
-              [
-                attribute.class(
-                  "flex px-2 my-1 rounded-full bg-white gap-1 text-black items-center justify-center",
+            [attribute.class("w-44")],
+          ),
+          case m.route {
+            router.Search(query) ->
+              html.div(
+                [
+                  attribute.class(
+                    "bg-zinc-900 flex flex-1 min-w-0 text-zinc-400 items-center px-4 h-10 rounded-lg font-normal text-sm gap-2.5",
+                  ),
+                ],
+                [
+                  html.i(
+                    [attribute.class("text-2xl ph ph-magnifying-glass")],
+                    [],
+                  ),
+                  html.input([
+                    attribute.class(
+                      "w-full focus:outline-none outline-none ring-0",
+                    ),
+                    attribute.placeholder("Search"),
+                    attribute.value(query),
+                    attribute.autofocus(True),
+                    event.on_input(msg.Search),
+                  ]),
+                ],
+              )
+            _ ->
+              elements.nav_button(
+                html.i([attribute.class("text-2xl ph ph-magnifying-glass")], []),
+                html.i(
+                  [attribute.class("text-2xl ph-fill ph-magnifying-glass")],
+                  [],
                 ),
-              ],
-              [
-                html.i([attribute.class("text-3xl ph ph-globe-x")], []),
-                html.span([], [element.text("Offline")]),
-              ],
-            )
-        },
-      ],
-    ),
-  ])
+                "Search",
+                False,
+                [
+                  attribute.class("flex-1 min-w-0"),
+                  event.on_click({ msg.Search("") }),
+                ],
+              )
+          },
+        ]),
+      ]),
+      html.div(
+        [
+          attribute.class(
+            "flex flex-none items-center gap-5 pr-4 text-zinc-500",
+          ),
+        ],
+        [
+          html.i([attribute.class("text-2xl ph ph-bell")], []),
+          html.i([attribute.class("text-2xl ph ph-lock-key")], []),
+          html.i([attribute.class("text-2xl ph ph-users-three")], []),
+          html.a([attribute.href("/about")], [
+            html.i([attribute.class("text-2xl ph ph-gear-six")], []),
+          ]),
+          case m.online {
+            True -> element.none()
+            False ->
+              html.div(
+                [
+                  attribute.class(
+                    "flex px-2 my-1 rounded-full bg-white gap-1 text-black items-center justify-center",
+                  ),
+                ],
+                [
+                  html.i([attribute.class("text-3xl ph ph-globe-x")], []),
+                  html.span([], [element.text("Offline")]),
+                ],
+              )
+          },
+        ],
+      ),
+    ],
+  )
 }
 
 fn side_bar(m: model.Model) {
   html.div(
     [
       attribute.class(
-        "flex flex-col gap-2 border border-zinc-800 rounded-lg py-4 px-1",
+        "flex-none w-[213px] h-full flex flex-col overflow-y-auto",
       ),
     ],
     [
-      // the query doesn't actually filter to playlists only (yet)
-      html.a([attribute.href("/library?filter=0")], [
-        elements.nav_button(
-          html.i([attribute.class("text-3xl ph ph-playlist")], []),
-          html.i([attribute.class("text-3xl ph ph-playlist")], []),
+      html.div([attribute.class("flex flex-col gap-1")], [
+        sidebar_item(
+          "ph ph-playlist",
           "Playlists",
           False,
-          [],
+          option.Some("/library?filter=0"),
         ),
-      ]),
-      html.a([attribute.href("/likes")], [
-        elements.nav_button(
-          html.i([attribute.class("text-3xl ph ph-heart-straight")], []),
-          html.i([attribute.class("text-3xl ph-fill ph-heart-straight")], []),
-          "Liked Songs",
+        sidebar_item(
+          "ph ph-heart-straight",
+          "Liked songs",
           m.route == router.Likes,
-          [],
+          option.Some("/likes"),
         ),
+        sidebar_item("ph ph-bookmark-simple", "Saves", False, option.None),
+        sidebar_item(
+          "ph ph-vinyl-record",
+          "Albums",
+          False,
+          option.Some("/library"),
+        ),
+        sidebar_item("ph ph-folder", "Folders", False, option.None),
+        sidebar_item("ph ph-user-sound", "Artists", False, option.None),
       ]),
-      // html.a([attribute.href("/albums")], [
-    //   elements.button(
-    //     html.i(
-    //       [
-    //         attribute.class("cursor-not-allowed text-3xl ph ph-vinyl-record"),
-    //       ],
-    //       [],
-    //     ),
-    //     "Albums",
-    //     [],
-    //   ),
-    // ]),
-    // html.a(
-    //   [
-    //     //attribute.href("/artists")
-    //   ],
-    //   [
-    //     elements.button(
-    //       html.i(
-    //         [attribute.class("cursor-not-allowed text-3xl ph ph-user-sound")],
-    //         [],
-    //       ),
-    //       "Artists",
-    //       [],
-    //     ),
-    //   ],
-    // ),
     ],
   )
+}
+
+fn sidebar_item(icon, name, active, destination) {
+  let item =
+    elements.nav_button(
+      html.i([attribute.class("text-xl " <> icon)], []),
+      html.i([attribute.class("text-xl " <> icon)], []),
+      name,
+      active,
+      [attribute.class("w-full")],
+    )
+
+  case destination {
+    option.Some(href) -> html.a([attribute.href(href)], [item])
+    option.None -> item
+  }
 }
 
 fn playing_bar(m: model.Model) {

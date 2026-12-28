@@ -20,17 +20,17 @@ pub fn view(m: model.Model, page) {
   html.div(
     [
       attribute.class(
-        "font-['Poppins'] w-full flex flex-col pb-1 gap-2 overflow-hidden min-w-0 min-h-0 w-full h-full",
+        "font-['Poppins'] w-full h-[100dvh] flex flex-col pb-1 gap-2 overflow-hidden min-w-0 min-h-0",
       ),
     ],
     [
       page,
-      html.div([attribute.class("relative")], [
+      html.div([attribute.class("relative flex-none")], [
         case m.current_song.id == "" {
           True -> element.none()
           False -> playing_bar(m)
         },
-        html.div([attribute.class("h-16 flex justify-evenly")], [
+        html.div([attribute.class("h-16 flex justify-evenly pb-[env(safe-area-inset-bottom)]")], [
           html.a([attribute.href("/"), attribute.class("h-fit w-fit")], [
             mobile_nav_button(
               html.i([attribute.class("text-2xl ph ph-house")], []),

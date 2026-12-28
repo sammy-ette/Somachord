@@ -93,9 +93,10 @@ fn view_desktop(m: model.Model) {
         False ->
           attribute.style(
             "background",
-            "radial-gradient(circle at left,"
+            "radial-gradient(circle at 18% 42%,"
               <> m.current_palette |> vibrant.muted |> vibrant.hex
-              <> " 0%, #000000 100%);",
+              <> " 0%, transparent 42%),"
+              <> "linear-gradient(110deg, #14152d 0%, #090910 58%, #030304 100%);",
           )
       },
       attribute.class(
@@ -323,7 +324,21 @@ fn view_desktop(m: model.Model) {
                 ]),
               ],
             ),
-            html.div([attribute.class("w-1/2 flex flex-col")], [
+            html.div(
+              [
+                attribute.class(
+                  "w-1/2 flex flex-col border-l-2 border-white/10",
+                ),
+                case m.current_palette.empty {
+                  True -> attribute.none()
+                  False ->
+                    attribute.style(
+                      "border-left-color",
+                      m.current_palette |> vibrant.vibrant |> vibrant.hex,
+                    )
+                },
+              ],
+              [
               html.div(
                 [
                   attribute.class(
@@ -386,7 +401,8 @@ fn view_desktop(m: model.Model) {
                     },
                   ])
               },
-            ]),
+              ],
+            ),
           ]),
         ],
       ),

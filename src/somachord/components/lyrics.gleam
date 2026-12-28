@@ -309,7 +309,7 @@ fn view(m: Model) {
       ..list.map(lyrics.lines, fn(lyric: api_models.Lyric) {
         html.p(
           [
-            attribute.class("font-semibold"),
+            attribute.class("font-semibold transition-colors duration-300"),
             case m.song_time {
               option.None | option.Some(-1.0) ->
                 attribute.class("text-zinc-300")

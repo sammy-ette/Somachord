@@ -21,7 +21,9 @@ import varasto
 pub fn page(m: model.Model, id: String) {
   html.div(
     [
-      attribute.class("flex-1 flex gap-4 p-8 rounded-md border-zinc-800"),
+      attribute.class(
+        "flex-1 min-h-0 min-w-0 flex gap-4 p-8 rounded-md border-zinc-800",
+      ),
       case m.layout {
         model.Desktop -> attribute.class("border overflow-hidden")
         model.Mobile -> attribute.class("flex-col overflow-y-auto")
@@ -44,7 +46,7 @@ pub fn desktop_page(m: model.Model, id) {
       html.div(
         [
           attribute.class(
-            "flex-1 flex flex-col gap-6 overflow-y-auto overflow-x-hidden pr-8",
+            "min-w-0 min-h-0 flex-1 flex flex-col gap-6 overflow-y-auto overflow-x-hidden pr-8",
           ),
           attribute.class(elements.scrollbar_class),
         ],
@@ -76,7 +78,7 @@ pub fn desktop_page(m: model.Model, id) {
   Ok([
     html.div(
       [
-        attribute.class("flex-1 flex flex-col gap-6"),
+        attribute.class("min-w-0 min-h-0 flex-1 flex flex-col gap-6"),
         case m.layout {
           model.Desktop -> attribute.class("overflow-y-auto pr-4")
           model.Mobile -> attribute.none()
@@ -172,6 +174,10 @@ pub fn desktop_page(m: model.Model, id) {
     html.div(
       [
         attribute.class("overflow-y-auto flex flex-col gap-8 select-none"),
+        case m.layout {
+          model.Desktop -> attribute.class("w-80 flex-none min-w-0")
+          model.Mobile -> attribute.class("w-full min-w-0")
+        },
         attribute.class(elements.scrollbar_class),
       ],
       [

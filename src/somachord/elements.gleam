@@ -22,7 +22,8 @@ import vibrant
 
 import somachord/api/models as api_models
 
-pub const scrollbar_class = "[&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-zinc-950 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-zinc-700"
+pub const scrollbar_class =
+  "[&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-zinc-950 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-zinc-700"
 
 pub fn song(
   song song: api_models.Child,
@@ -198,7 +199,10 @@ pub fn waveform(attrs: List(attribute.Attribute(a))) {
   )
 }
 
-pub fn album(album album: api_models.Album, handler handler: fn(String) -> msg) {
+pub fn album(
+  album album: api_models.Album,
+  handler handler: fn(String) -> msg,
+) {
   let auth_details = {
     let assert Ok(stg) = storage.create() |> varasto.get("auth")
     stg.auth
@@ -207,21 +211,21 @@ pub fn album(album album: api_models.Album, handler handler: fn(String) -> msg) 
   html.div(
     [
       attribute.class(
-        "flex flex-col flex-none w-42 gap-2 group p-2 rounded hover:bg-zinc-900/75",
+        "flex flex-col flex-none w-[170px] gap-2 p-2 group rounded hover:bg-zinc-900/75",
       ),
       event.on("dblclick", { decode.success(handler(album.id)) }),
     ],
     [
       html.div(
         [
-          attribute.class("relative mt-4 h-42"),
+          attribute.class("relative h-42"),
           attribute.style("clip-path", "inset(0 0 0 0);"),
         ],
         [
           html.div(
             [
               attribute.class(
-                "w-34 h-28 -mt-2 mx-2 bg-zinc-700 rounded-md absolute",
+                "w-[154px] h-3 mt-[-6px] mx-2 bg-zinc-700 rounded-t-md absolute",
               ),
             ],
             [],
@@ -230,7 +234,7 @@ pub fn album(album album: api_models.Album, handler handler: fn(String) -> msg) 
             html.img([
               attribute.src(api.cover_url(auth_details, album.cover_art_id, 500)),
               attribute.class(
-                "border-t-2 border-zinc-900/75 group-hover:border-zinc-900 object-cover rounded-md absolute",
+                "w-[170px] h-[170px] border-t-2 border-zinc-900/75 group-hover:border-zinc-900 object-cover rounded-md absolute",
               ),
             ]),
           ]),
@@ -259,9 +263,12 @@ pub fn album(album album: api_models.Album, handler handler: fn(String) -> msg) 
         html.a(
           [attribute.href("/album/" <> album.id), attribute.class("space-x-1")],
           [
-            html.span([attribute.class("text-zinc-100 hover:underline")], [
-              element.text(album.name),
-            ]),
+            html.span(
+              [attribute.class("text-sm text-zinc-100 hover:underline")],
+              [
+                element.text(album.name),
+              ],
+            ),
             // case album.year {
           //   0 -> element.none()
           //   year ->
@@ -292,21 +299,21 @@ pub fn playlist(
   html.div(
     [
       attribute.class(
-        "flex flex-col flex-none w-42 gap-2 group p-2 rounded hover:bg-zinc-900/75",
+        "flex flex-col flex-none w-[170px] gap-2 group rounded hover:bg-zinc-900/75",
       ),
       event.on("dblclick", { decode.success(handler(playlist.id)) }),
     ],
     [
       html.div(
         [
-          attribute.class("relative mt-4 h-42"),
+          attribute.class("relative mt-2 h-[170px]"),
           attribute.style("clip-path", "inset(0 0 0 0);"),
         ],
         [
           html.div(
             [
               attribute.class(
-                "w-34 h-28 -mt-2 mx-2 bg-zinc-700 rounded-md absolute",
+                "w-[154px] h-3 mt-[-6px] mx-2 bg-zinc-700 rounded-t-md absolute",
               ),
             ],
             [],
@@ -323,7 +330,7 @@ pub fn playlist(
                   [
                     classes,
                     attribute.class(
-                      "bg-zinc-900 justify-center items-center flex w-full h-fit aspect-square",
+                      "bg-zinc-900 justify-center items-center flex w-[170px] h-[170px] rounded-md",
                     ),
                   ],
                   [
@@ -340,6 +347,7 @@ pub fn playlist(
               cover_art_id, classes ->
                 html.img([
                   attribute.src(api.cover_url(auth_details, cover_art_id, 500)),
+                  attribute.class("w-[170px] h-[170px] object-cover rounded-md"),
                   classes,
                 ])
             },
@@ -372,9 +380,12 @@ pub fn playlist(
             attribute.class("space-x-1"),
           ],
           [
-            html.span([attribute.class("text-zinc-100 hover:underline")], [
-              element.text(playlist.name),
-            ]),
+            html.span(
+              [attribute.class("text-sm text-zinc-100 hover:underline")],
+              [
+                element.text(playlist.name),
+              ],
+            ),
           ],
         ),
         html.span([attribute.class("text-zinc-500 font-light text-sm")], [
@@ -417,16 +428,16 @@ pub fn nav_button(inactive, active, name, is_active, attrs) {
   html.div(
     [
       attribute.class(
-        "w-52 font-normal flex gap-2 items-center hover:bg-zinc-900 px-4 py-2 rounded-lg",
+        "h-10 font-normal text-sm flex gap-2.5 items-center hover:bg-zinc-900 px-4 rounded-lg transition-colors",
       ),
       case is_active {
-        True -> attribute.class("bg-zinc-900 text-zinc-100")
-        False -> attribute.class("font-semibold text-zinc-500")
+        True -> attribute.class("bg-[#131313] text-zinc-100")
+        False -> attribute.class("text-zinc-400")
       },
       ..attrs
     ],
     [
-      html.div([attribute.class("h-8 w-8")], [
+      html.div([attribute.class("h-6 w-6 flex items-center justify-center")], [
         case is_active {
           True -> active
           False -> inactive
