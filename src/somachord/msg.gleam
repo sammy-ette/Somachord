@@ -20,9 +20,11 @@ pub type Msg {
   )
   DisgardedResponse(Result(Result(Nil, api.SubsonicError), rsvp.Error))
   SimilarSongs(
+    String,
     Result(Result(List(api_models.Child), api.SubsonicError), rsvp.Error),
   )
   SimilarSongsArtist(
+    String,
     Result(Result(List(api_models.Child), api.SubsonicError), rsvp.Error),
   )
   PlaylistWithSongs(

@@ -454,64 +454,74 @@ fn update(
         _, _ -> #(m, effect.none())
       }
     msg.MusicEnded | msg.PlayerNext -> {
-      let auth_details = {
-        let assert Ok(stg) = m.storage |> varasto.get("auth")
-        stg.auth
-      }
-      let new_queue = queue.next(m.queue)
-      #(
-        model.Model(..m, queue: new_queue),
-        effect.batch([
-          check_scrobble(m),
-          case list.is_empty(new_queue.unplayed) {
-            False -> play()
-            True ->
-              api.similar_songs(
-                auth_details,
-                m.current_song.id,
-                msg: msg.SimilarSongs,
-              )
-          },
-        ]),
-      )
-    }
-    msg.SimilarSongs(Ok(Ok(songs))) | msg.SimilarSongsArtist(Ok(Ok(songs))) -> {
-      let auth_details = {
-        let assert Ok(stg) = m.storage |> varasto.get("auth")
-        stg.auth
-      }
-      let new_queue = m.queue |> queue.append_songs(songs)
-      #(
-        model.Model(..m, queue: new_queue),
-        case list.is_empty(new_queue.unplayed) {
-          False -> play()
-          True -> {
-            let assert Ok(first_artist) = m.current_song.artists |> list.first
-            api.similar_songs_artist(
-              auth_details,
-              first_artist.id,
-              msg: msg.SimilarSongs,
-            )
+      case m.queue.unplayed {
+        [] -> {
+          let song_id = case queue.current_song(m.queue) {
+            option.Some(song) -> song.id
+            option.None -> m.current_song.id
           }
-        },
-      )
-    }
-    msg.SimilarSongs(Ok(Error(_))) -> {
-      let auth_details = {
-        let assert Ok(stg) = m.storage |> varasto.get("auth")
-        stg.auth
+          #(
+            m,
+            effect.batch([
+              check_scrobble(m),
+              api.similar_songs(
+                {
+                  let assert Ok(stg) = m.storage |> varasto.get("auth")
+                  stg.auth
+                },
+                song_id,
+                msg: fn(res) { msg.SimilarSongs(song_id, res) },
+              ),
+            ]),
+          )
+        }
+        _ -> #(
+          model.Model(..m, queue: queue.next(m.queue)),
+          effect.batch([check_scrobble(m), play()]),
+        )
       }
-      let assert Ok(first_artist) = m.current_song.artists |> list.first
-      #(
-        m,
-        api.similar_songs_artist(
-          auth_details,
-          first_artist.id,
-          msg: msg.SimilarSongsArtist,
-        ),
-      )
     }
-    msg.SimilarSongs(_) | msg.SimilarSongsArtist(_) -> #(m, effect.none())
+    msg.SimilarSongs(song_id, result) -> {
+      case queue.current_song(m.queue) {
+        option.Some(song) if song.id == song_id -> {
+          let new_queue = case result {
+            Ok(Ok(songs)) -> m.queue |> queue.append_songs(songs)
+            _ -> m.queue
+          }
+          case new_queue.next_id > m.queue.next_id {
+            True -> #(model.Model(..m, queue: queue.next(new_queue)), play())
+            False ->
+              case song.artists |> list.first {
+                Ok(artist) -> #(
+                  m,
+                  api.similar_songs_artist(
+                    {
+                      let assert Ok(stg) = m.storage |> varasto.get("auth")
+                      stg.auth
+                    },
+                    artist.id,
+                    msg: fn(res) { msg.SimilarSongsArtist(song_id, res) },
+                  ),
+                )
+                Error(_) -> #(m, effect.none())
+              }
+          }
+        }
+        _ -> #(m, effect.none())
+      }
+    }
+    msg.SimilarSongsArtist(song_id, result) -> {
+      case queue.current_song(m.queue), result {
+        option.Some(song), Ok(Ok(songs)) if song.id == song_id -> {
+          let new_queue = m.queue |> queue.append_songs(songs)
+          case new_queue.next_id > m.queue.next_id {
+            True -> #(model.Model(..m, queue: queue.next(new_queue)), play())
+            False -> #(m, effect.none())
+          }
+        }
+        _, _ -> #(m, effect.none())
+      }
+    }
     msg.LoadSong -> {
       case queue.current_song(m.queue) {
         option.None -> #(m, effect.none())

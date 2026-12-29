@@ -1,6 +1,7 @@
 import gleam/int
 import gleam/list
 import gleam/option
+import gleam/set
 import plinth/javascript/date
 import somachord/api/models as api_models
 
@@ -142,11 +143,35 @@ pub fn jump(queue: Queue, song_idx: Int) -> Queue {
 }
 
 pub fn append_songs(queue: Queue, songs: List(api_models.Child)) -> Queue {
-  let #(new_entries, next_id) =
+  let #(_, new_entries, next_id) =
     songs
-    |> list.fold(#([], queue.next_id), fn(acc, song) {
-      #([#(acc.1, song), ..acc.0], acc.1 + 1)
-    })
+    |> list.fold(
+      #(
+        set.from_list(
+          list.flatten([
+            queue.played,
+            queue.unplayed,
+            case queue.current {
+              option.None -> []
+              option.Some(entry) -> [entry]
+            },
+          ])
+          |> list.map(fn(entry) { entry.1.id }),
+        ),
+        [],
+        queue.next_id,
+      ),
+      fn(acc, song) {
+        case set.contains(acc.0, song.id) {
+          True -> acc
+          False -> #(
+            set.insert(acc.0, song.id),
+            [#(acc.2, song), ..acc.1],
+            acc.2 + 1,
+          )
+        }
+      },
+    )
   Queue(
     ..queue,
     unplayed: list.append(queue.unplayed, list.reverse(new_entries)),
