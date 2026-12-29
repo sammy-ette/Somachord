@@ -3,6 +3,7 @@ import gleam/dynamic/decode
 import gleam/float
 import gleam/int
 import gleam/list
+import gleam/option
 import gleam/string
 import gleam/uri
 import lustre/attribute
@@ -196,6 +197,81 @@ pub fn waveform(attrs: List(attribute.Attribute(a))) {
   </rect>
 </svg>
     ",
+  )
+}
+
+pub fn card(
+  href href: String,
+  title title: String,
+  cover cover: element.Element(msg),
+  play play: option.Option(msg),
+  attrs attrs: List(attribute.Attribute(msg)),
+) {
+  html.div(
+    [
+      attribute.class(
+        "group relative flex h-[72px] min-w-0 items-center overflow-hidden rounded-md bg-zinc-900 hover:bg-zinc-700 text-left transition-colors",
+      ),
+      ..attrs
+    ],
+    [
+      html.a(
+        [
+          attribute.href(href),
+          attribute.class(
+            "flex h-full min-w-0 flex-1 items-center gap-3 focus:outline-none",
+          ),
+        ],
+        [
+          cover,
+          html.span(
+            [
+              attribute.class(
+                "line-clamp-2 min-w-0 pr-3 text-sm font-medium leading-tight text-zinc-100",
+              ),
+            ],
+            [element.text(title)],
+          ),
+        ],
+      ),
+      case play {
+        option.Some(msg) ->
+          html.button(
+            [
+              attribute.type_("button"),
+              attribute.class(
+                "absolute left-5 top-5 hidden h-8 w-8 items-center justify-center rounded-full bg-violet-500 text-black opacity-0 shadow-lg group-hover:opacity-100 group-focus-within:opacity-100 md:flex",
+              ),
+              event.on_click(msg),
+            ],
+            [html.i([attribute.class("ph-fill ph-play text-xl")], [])],
+          )
+        option.None -> element.none()
+      },
+    ],
+  )
+}
+
+pub fn liked_songs_art(
+  attrs: List(attribute.Attribute(msg)),
+  icon_attrs: List(attribute.Attribute(msg)),
+) {
+  html.div(
+    [
+      attribute.class(
+        "flex items-center justify-center bg-linear-to-tl from-violet-500 from-20% to-violet-200",
+      ),
+      ..attrs
+    ],
+    [
+      html.i(
+        [
+          attribute.class("ph-fill ph-heart-straight text-zinc-900"),
+          ..icon_attrs
+        ],
+        [],
+      ),
+    ],
   )
 }
 

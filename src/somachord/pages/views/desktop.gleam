@@ -57,9 +57,9 @@ pub fn view(m: model.Model, page) {
                       [
                         html.i(
                           [
-                            attribute.class(
-                              "text-3xl ph-fill ph-" <> toast.icon,
-                            ),
+                            attribute.class("text-3xl"),
+                            attribute.class("ph-fill"),
+                            attribute.class(toast.icon),
                           ],
                           [],
                         ),
@@ -192,26 +192,31 @@ fn side_bar(m: model.Model) {
     [
       html.div([attribute.class("flex flex-col gap-1")], [
         sidebar_item(
-          "ph ph-playlist",
+          "text-xl ph ph-playlist",
           "Playlists",
           False,
           option.Some("/library?filter=0"),
         ),
         sidebar_item(
-          "ph ph-heart-straight",
+          "text-xl ph ph-heart-straight",
           "Liked songs",
           m.route == router.Likes,
           option.Some("/likes"),
         ),
-        sidebar_item("ph ph-bookmark-simple", "Saves", False, option.None),
         sidebar_item(
-          "ph ph-vinyl-record",
+          "text-xl ph ph-bookmark-simple",
+          "Saves",
+          False,
+          option.None,
+        ),
+        sidebar_item(
+          "text-xl ph ph-vinyl-record",
           "Albums",
           False,
           option.Some("/library"),
         ),
-        sidebar_item("ph ph-folder", "Folders", False, option.None),
-        sidebar_item("ph ph-user-sound", "Artists", False, option.None),
+        sidebar_item("text-xl ph ph-folder", "Folders", False, option.None),
+        sidebar_item("text-xl ph ph-user-sound", "Artists", False, option.None),
       ]),
     ],
   )
@@ -220,8 +225,8 @@ fn side_bar(m: model.Model) {
 fn sidebar_item(icon, name, active, destination) {
   let item =
     elements.nav_button(
-      html.i([attribute.class("text-xl " <> icon)], []),
-      html.i([attribute.class("text-xl " <> icon)], []),
+      html.i([attribute.class(icon)], []),
+      html.i([attribute.class(icon)], []),
       name,
       active,
       [attribute.class("w-full")],

@@ -540,31 +540,20 @@ fn page(m: Model) {
       ],
     ),
     html.div([attribute.class("flex flex-col gap-8")], [
-      html.div(
-        [
-          case m.playlist.id == constants.somachord_likes_playlist_id {
-            True ->
+      case m.playlist.id == constants.somachord_likes_playlist_id {
+        True ->
+          elements.liked_songs_art(
+            [attribute.class("w-52 h-52 md:w-80 md:h-80 rounded-md")],
+            [attribute.class("text-[12rem]")],
+          )
+        False ->
+          html.div(
+            [
               attribute.class(
-                "bg-linear-to-tl from-violet-500 from-20% to-violet-200",
-              )
-            False -> attribute.class("bg-zinc-900")
-          },
-          attribute.class(
-            "flex justify-center items-center w-52 h-52 md:w-80 md:h-80 rounded-md",
-          ),
-        ],
-        [
-          case m.playlist.id == constants.somachord_likes_playlist_id {
-            True ->
-              html.i(
-                [
-                  attribute.class(
-                    "text-[12rem] ph-fill ph-heart-straight text-zinc-900",
-                  ),
-                ],
-                [],
-              )
-            False ->
+                "flex justify-center items-center w-52 h-52 md:w-80 md:h-80 rounded-md bg-zinc-900",
+              ),
+            ],
+            [
               case m.playlist.cover_art_id {
                 "" ->
                   html.span(
@@ -582,10 +571,10 @@ fn page(m: Model) {
                     )),
                     attribute.class("object-scale"),
                   ])
-              }
-          },
-        ],
-      ),
+              },
+            ],
+          )
+      },
       //   case m.layout {
     //     model.Mobile -> element.none()
     //     model.Desktop ->

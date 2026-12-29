@@ -315,7 +315,7 @@ fn update(
                     echo e
                     msg.DisplayToast(model.Toast(
                       "Unable to request album",
-                      "warning",
+                      "ph-warning",
                     ))
                   }
                   _ -> panic as "unreachable"
