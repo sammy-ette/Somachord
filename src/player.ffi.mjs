@@ -141,7 +141,10 @@ function updatePresence(player) {
  */
 export function pause_play(player) {
 	if(player.element.paused) {
-		player.element.play()
+		if (player.ctx.state === 'suspended') {
+			player.ctx.resume().catch(() => {})
+		}
+		player.element.play().catch(() => {})
 	} else {
 		player.element.pause()
 	}
