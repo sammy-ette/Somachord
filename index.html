@@ -1,37 +1,32 @@
-<!-- !!!! NOTE: KEEP IN SYNC WITH GLEAM HTML CODE IN server/server.gleam !!!! -->
-<!DOCTYPE html>
-<html lang="en" class="bg-zinc-950 text-white">
-<head>
-  <!-- blah blah -->
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <link rel="manifest" href="/priv/static/manifest.json">
-  
-  <!-- font(s) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&family=Poppins:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
 
-  <!-- phosphor icons -->
-  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
+    <title>
+      Somachord
+    </title>
+    <link href="/manifest.json" rel="manifest">
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link as="style" href="/somachord.css" rel="preload">
 
-  <!-- stylesheets and js and stuff -->
-  <link rel="preload" as="style" href="/priv/static/somachord.css">
-  <link rel="stylesheet" href="/priv/static/somachord.css">
-
-  <style>
-      .wavy-circle {
+    <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&amp;family=Poppins:wght@100;200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" rel="stylesheet">
+    <style>      .wavy-circle {
         --s: 300px; /* adjust to control the size */
 
-        width: var(--s); 
+        width: var(--s);
         aspect-ratio: 1;
         --g:/calc(var(--s)*0.195) calc(var(--s)*0.195) radial-gradient(50% 50%,#000 99%,#0000 101%) no-repeat;
         mask: calc(50% + var(--s)*0.378) calc(50% + var(--s)*0) var(--g),calc(50% + var(--s)*0.327) calc(50% + var(--s)*0.189) var(--g),calc(50% + var(--s)*0.189) calc(50% + var(--s)*0.327) var(--g),calc(50% + var(--s)*0) calc(50% + var(--s)*0.378) var(--g),calc(50% + var(--s)*-0.189) calc(50% + var(--s)*0.327) var(--g),calc(50% + var(--s)*-0.327) calc(50% + var(--s)*0.189) var(--g),calc(50% + var(--s)*-0.378) calc(50% + var(--s)*0) var(--g),calc(50% + var(--s)*-0.327) calc(50% + var(--s)*-0.189) var(--g),calc(50% + var(--s)*-0.189) calc(50% + var(--s)*-0.327) var(--g),calc(50% + var(--s)*0) calc(50% + var(--s)*-0.378) var(--g),calc(50% + var(--s)*0.189) calc(50% + var(--s)*-0.327) var(--g),calc(50% + var(--s)*0.327) calc(50% + var(--s)*-0.189) var(--g),radial-gradient(calc(var(--s)*0.452),#000 99%,#0000 101%) subtract,calc(50% + var(--s)*0.516) calc(50% + var(--s)*0.138) var(--g),calc(50% + var(--s)*0.378) calc(50% + var(--s)*0.378) var(--g),calc(50% + var(--s)*0.138) calc(50% + var(--s)*0.516) var(--g),calc(50% + var(--s)*-0.138) calc(50% + var(--s)*0.516) var(--g),calc(50% + var(--s)*-0.378) calc(50% + var(--s)*0.378) var(--g),calc(50% + var(--s)*-0.516) calc(50% + var(--s)*0.138) var(--g),calc(50% + var(--s)*-0.516) calc(50% + var(--s)*-0.138) var(--g),calc(50% + var(--s)*-0.378) calc(50% + var(--s)*-0.378) var(--g),calc(50% + var(--s)*-0.138) calc(50% + var(--s)*-0.516) var(--g),calc(50% + var(--s)*0.138) calc(50% + var(--s)*-0.516) var(--g),calc(50% + var(--s)*0.378) calc(50% + var(--s)*-0.378) var(--g),calc(50% + var(--s)*0.516) calc(50% + var(--s)*-0.138) var(--g);
       }
   </style>
-  <script type="module">
-    import {Workbox} from 'https://storage.googleapis.com/workbox-cdn/releases/6.4.1/workbox-window.prod.mjs';
+
+    <link href="/somachord.css" rel="stylesheet">
+    <script type="module">    import {Workbox} from 'https://storage.googleapis.com/workbox-cdn/releases/6.4.1/workbox-window.prod.mjs';
 
     if ('serviceWorker' in navigator) {
       const wb = new Workbox('/sw.js');
@@ -39,12 +34,13 @@
       wb.register();
     }
   </script>
-  <title>Somachord</title>
-</head>
-<body id="app" class="w-screen h-screen flex">
-    <div id="app" class="w-full h-full flex">
+
+    <script src="/somachord.js" type="module"></script>
+  </head>
+  <body><div id="app" class="bg-zinc-950 text-white w-screen h-[100dvh] min-h-0 overflow-hidden flex">
+    <div class="w-full h-full min-h-0 overflow-hidden flex">
       <div class="flex-1 flex flex-col items-center justify-center gap-4"><div class="text-center font-[Poppins,sans-serif] font-extrabold text-3xl"><h1>ƪ(˘⌣˘)ʃ</h1><h1>Loading....</h1></div></div>
     </div>
-    <script type="module" src="/priv/static/somachord.mjs" async></script>
+</div>
 </body>
 </html>
