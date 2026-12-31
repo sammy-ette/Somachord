@@ -19,8 +19,7 @@ jobs:
       - run: npm i
       - name: Build
         run: |
-          gleam run -m lustre/dev build
-          cp -r dist/* public/
+          gleam run -m lustre/dev build --outdir=public
 
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
