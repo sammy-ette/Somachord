@@ -20,7 +20,7 @@ jobs:
       - name: Build
         run: |
           gleam run -m lustre/dev build
-          cp dist/* public/
+          cp -r dist/* public/
 
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
